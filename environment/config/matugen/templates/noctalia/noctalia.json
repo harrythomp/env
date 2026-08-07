@@ -1,25 +1,94 @@
 {
-  "mPrimary": "{{colors.primary.default.hex}}",
-  "mOnPrimary": "{{colors.on_primary.default.hex}}",
-
-  "mSecondary": "{{colors.secondary.default.hex}}",
-  "mOnSecondary": "{{colors.on_secondary.default.hex}}",
-
-  "mTertiary": "{{colors.tertiary.default.hex}}",
-  "mOnTertiary": "{{colors.on_tertiary.default.hex}}",
-
-  "mError": "{{colors.error.default.hex}}",
-  "mOnError": "{{colors.on_error.default.hex}}",
-
-  "mSurface": "{{colors.surface.default.hex}}",
-  "mOnSurface": "{{colors.on_surface.default.hex}}",
-
-  "mSurfaceVariant": "{{colors.surface_container.default.hex}}",
-  "mOnSurfaceVariant": "{{colors.on_surface_variant.default.hex}}",
-  
-  "mOutline": "{{colors.outline_variant.default.hex}}",
-  "mShadow": "{{colors.shadow.default.hex}}",
-
-  "mHover": "{{colors.tertiary.default.hex}}",
-  "mOnHover": "{{colors.on_tertiary.default.hex}}"
+    "dark": {
+        "mPrimary": "{{colors.primary.dark.hex}}",
+        "mOnPrimary": "{{colors.on_primary.dark.hex}}",
+        "mSecondary": "{{colors.secondary.dark.hex}}",
+        "mOnSecondary": "{{colors.on_secondary.dark.hex}}",
+        "mTertiary": "{{colors.tertiary.dark.hex}}",
+        "mOnTertiary": "{{colors.on_tertiary.dark.hex}}",
+        "mError": "{{colors.error.dark.hex}}",
+        "mOnError": "{{colors.on_error.dark.hex}}",
+        "mSurface": "{{colors.surface.dark.hex}}",
+        "mOnSurface": "{{colors.on_surface.dark.hex}}",
+        "mSurfaceVariant": "{{colors.surface_container.dark.hex}}",
+        "mOnSurfaceVariant": "{{colors.on_surface_variant.dark.hex}}",
+        "mOutline": "{{colors.outline_variant.dark.hex}}",
+        "mShadow": "{{colors.shadow.dark.hex}}",
+        "mHover": "{{colors.tertiary.dark.hex}}",
+        "mOnHover": "{{colors.on_tertiary.dark.hex}}",
+        "terminal": {
+            "foreground": "#828282",
+            "background": "#111111",
+            "selectionFg": "#111111",
+            "selectionBg": "#828282",
+            "cursorText": "#111111",
+            "cursor": "#aaaaaa",
+            "normal": {
+                "black": "#191919",
+                "red": "#dddddd",
+                "green": "#cccccc",
+                "yellow": "#aaaaaa",
+                "blue": "#a7a7a7",
+                "magenta": "#dddddd",
+                "cyan": "#cccccc",
+                "white": "#828282"
+            },
+            "bright": {
+                "black": "#3c3c3c",
+                "red": "#dddddd",
+                "green": "#cccccc",
+                "yellow": "#aaaaaa",
+                "blue": "#a7a7a7",
+                "magenta": "#dddddd",
+                "cyan": "#cccccc",
+                "white": "#ffffff"
+            }
+        }
+    },
+    "light": {
+        "mPrimary": "{{colors.primary.light.hex}}",
+        "mOnPrimary": "{{colors.on_primary.light.hex}}",
+        "mSecondary": "{{colors.secondary.light.hex}}",
+        "mOnSecondary": "{{colors.on_secondary.light.hex}}",
+        "mTertiary": "{{colors.tertiary.light.hex}}",
+        "mOnTertiary": "{{colors.on_tertiary.light.hex}}",
+        "mError": "{{colors.error.light.hex}}",
+        "mOnError": "{{colors.on_error.light.hex}}",
+        "mSurface": "{{colors.surface.light.hex}}",
+        "mOnSurface": "{{colors.on_surface.light.hex}}",
+        "mSurfaceVariant": "{{colors.surface_container.light.hex}}",
+        "mOnSurfaceVariant": "{{colors.on_surface_variant.light.hex}}",
+        "mOutline": "{{colors.outline_variant.light.hex}}",
+        "mShadow": "{{colors.shadow.light.hex}}",
+        "mHover": "{{colors.tertiary.light.hex}}",
+        "mOnHover": "{{colors.on_tertiary.light.hex}}",
+        "terminal": {
+            "foreground": "#696969",
+            "background": "#d4d4d4",
+            "selectionFg": "#d4d4d4",
+            "selectionBg": "#696969",
+            "cursorText": "#d4d4d4",
+            "cursor": "#555555",
+            "normal": {
+                "black": "#e8e8e8",
+                "red": "#222222",
+                "green": "#333333",
+                "yellow": "#555555",
+                "blue": "#505058",
+                "magenta": "#222222",
+                "cyan": "#333333",
+                "white": "#696969"
+            },
+            "bright": {
+                "black": "#c3c3c3",
+                "red": "#222222",
+                "green": "#333333",
+                "yellow": "#555555",
+                "blue": "#505058",
+                "magenta": "#222222",
+                "cyan": "#333333",
+                "white": "#000000"
+            }
+        }
+    }
 }
