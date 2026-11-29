@@ -26,6 +26,13 @@
         systemd-boot.enable = true;
     };
 
+    networking.firewall = {
+        extraCommands = ''
+            iptables -t nat -A PREROUTING -p tcp --dport 80 -j REDIRECT --to-port 8000
+            iptables -t nat -A OUTPUT -o lo -p tcp --dport 80 -j REDIRECT --to-port 8000
+        '';
+    };
+
     # This value determines the NixOS release from which the default
     # settings for stateful data, like file locations and database versions
     # on your system were taken. It‘s perfectly fine and recommended to leave
