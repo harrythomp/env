@@ -8,11 +8,13 @@
 
     imports = [
         self.nixosModules.harryUser
+        self.nixosModules.charlieUser
 
         self.nixosModules.default
 
         self.nixosModules.memlock
         self.nixosModules.moonshine
+        self.nixosModules.kde
     ];
 
     env = {
