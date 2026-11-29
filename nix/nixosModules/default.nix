@@ -29,7 +29,7 @@
         self.nixosModules.waylandWMExtras
         self.nixosModules.icons
 
-        self.nixosModules.ly
+        self.nixosModules.gdm
 
         self.nixosModules.homeServer
     ];
