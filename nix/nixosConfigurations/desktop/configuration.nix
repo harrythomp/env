@@ -11,17 +11,12 @@
         self.nixosModules.charlieUser
 
         self.nixosModules.default
-
-        self.nixosModules.memlock
         self.nixosModules.moonshine
         self.nixosModules.kde
     ];
 
     env = {
-        moonshine = {
-            user = "harry";
-            firewallInterfaces = [ "eno1" ];
-        };
+        moonshine.user = "harry";
         homeServer = {
             services = {
                 syncthing = {
