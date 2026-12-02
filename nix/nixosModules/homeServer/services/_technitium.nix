@@ -105,13 +105,6 @@ in
             };
         };
 
-        systemd.services.podman-technitium = {
-            serviceConfig = {
-                AmbientCapabilities = [ "CAP_NET_BIND_SERVICE" ];
-                CapabilityBoundingSet = [ "CAP_NET_BIND_SERVICE" ];
-            };
-        };
-
         env.containerGroups = {
             technitium = {
                 user = cfg.user;
