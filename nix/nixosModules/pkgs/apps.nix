@@ -34,7 +34,6 @@ in
         gnome-disk-utility
         file-roller
         seahorse
-        gittyup
         warehouse
         mysql-workbench
         xournalpp
