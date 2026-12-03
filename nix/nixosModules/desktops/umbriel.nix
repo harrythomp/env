@@ -5,10 +5,6 @@ let
 in
 {
 
-    imports = [
-        "${inputs.nixpkgs-unstable}/nixos/modules/programs/wayland/umbriel.nix"
-    ];
-
     programs.umbriel = {
         enable = true;
         package = unstable-pkgs.umbriel;

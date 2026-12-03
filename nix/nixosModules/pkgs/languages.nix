@@ -13,10 +13,8 @@ inputs: { pkgs, ... }:
         typescript
         nodejs_22
         jdk
-        erlang_27
         gcc
         rebar3
-        elixir
         # deno
         python314
         php
@@ -24,6 +22,8 @@ inputs: { pkgs, ... }:
         laravel
         lua
         odin
+        beam29Packages.elixir
+        beam29Packages.erlang
 
         rust-analyzer
         rustc
