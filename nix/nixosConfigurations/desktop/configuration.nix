@@ -1,4 +1,4 @@
-{ self, ... }: { config, ... }:
+{ self, ... }: { config, lib, ... }:
 
 {
 
@@ -38,6 +38,8 @@
             iptables -t nat -A OUTPUT -o lo -p tcp --dport 80 -j REDIRECT --to-port 8080
         '';
     };
+
+    services.displayManager.defaultSession = null;
 
     # This value determines the NixOS release from which the default
     # settings for stateful data, like file locations and database versions

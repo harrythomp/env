@@ -14,7 +14,6 @@ inputs: { lib, pkgs, ... }:
         plasma-browser-integration
         plasma-workspace-wallpapers
         konsole
-        kwin-x11
         (lib.getBin qttools)
         ark
         elisa
