@@ -207,6 +207,10 @@ blur_popups = true
 match.namespace = "^noctalia-(notification|dock|panel|attached-panel|osd)$"
 blur_optimized = false
 
+[[layer_rule]]
+match.namespace = "^vicinae$"
+blur = true
+
 [hot_corners.top_left]
 enabled = true
 delay_ms = 0
