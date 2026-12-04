@@ -60,7 +60,7 @@ in
                             let
                                 filesFrom = pkgs.writeText "${service}-backup-paths.txt" (lib.concatLines cfg.services.${service}.backupLocations);
                             in
-                            "${pkgs.restic}/bin/restic backup --files-from ${filesFrom} --tag ${service}"
+                            "${pkgs.restic}/bin/restic backup --files-from ${filesFrom} --tag ${service} --no-cache"
                         )
                         servicesWithBackupEnabled;
 
@@ -69,7 +69,7 @@ in
 
                 PrivateTmp = true;
                 ProtectSystem = "strict";
-                ProtectHome = "read-only";
+                ProtectHome = "yes";
             };
         };
 
@@ -90,7 +90,7 @@ in
 
                 PrivateTmp = true;
                 ProtectSystem = "strict";
-                ProtectHome = "tmpfs";
+                ProtectHome = "yes";
             };
         };
 
