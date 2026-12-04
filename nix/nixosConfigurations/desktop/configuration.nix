@@ -13,6 +13,7 @@
         self.nixosModules.default
         self.nixosModules.moonshine
         self.nixosModules.kde
+        self.nixosModules.gdm
     ];
 
     env = {
