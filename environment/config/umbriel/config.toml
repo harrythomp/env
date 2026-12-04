@@ -210,6 +210,7 @@ blur_optimized = false
 [[layer_rule]]
 match.namespace = "^vicinae$"
 blur = true
+blur_ignore_alpha = 0.2
 
 [hot_corners.top_left]
 enabled = true
