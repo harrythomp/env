@@ -8,7 +8,6 @@
         self.nixosModules.audio
         self.nixosModules.bluetooth
         self.nixosModules.graphics
-        self.nixosModules.flatpak
         self.nixosModules.fonts
         self.nixosModules.gvfs
         self.nixosModules.keyring
