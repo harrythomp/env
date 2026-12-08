@@ -25,6 +25,12 @@
             "console=ttyAMA0,115200n8"
             "console=tty0"
         ];
+        initrd.availableKernelModules = [
+            "usbhid"
+            "usb_storage"
+            "pcie_brcmstb"
+            "reset_raspberrypi"
+        ];
         loader = {
             grub.enable = false;
             generic-extlinux-compatible.enable = true;
