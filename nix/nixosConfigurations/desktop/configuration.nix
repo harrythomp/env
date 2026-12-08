@@ -14,6 +14,7 @@
         self.nixosModules.moonshine
         self.nixosModules.kde
         self.nixosModules.gdm
+        self.nixosModules.flatpak
     ];
 
     env = {
