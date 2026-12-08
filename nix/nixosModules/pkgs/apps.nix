@@ -34,7 +34,6 @@ in
         gnome-disk-utility
         file-roller
         seahorse
-        warehouse
         mysql-workbench
         xournalpp
         rpi-imager
