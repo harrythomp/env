@@ -2,9 +2,9 @@
 
 stdenv.mkDerivation {
     name = "dots";
-    src = ../../../.;
+    src = ../../../dots;
     patchPhase = ''
-        patchShebangs environment/scripts
+        patchShebangs scripts
     '';
     nativeBuildInputs = [ matugen ];
     buildPhase = ''
@@ -13,7 +13,7 @@ stdenv.mkDerivation {
         export SOURCE="$src"
         export TARGET="$out"
 
-        environment/scripts/dots copy
-        environment/scripts/dots set-theme
+        scripts/dots copy
+        scripts/dots set-theme
     '';
 }
