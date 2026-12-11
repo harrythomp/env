@@ -12,8 +12,7 @@
 
         self.nixosModules.default
         self.nixosModules.moonshine
-        self.nixosModules.kde
-        self.nixosModules.gdm
+        self.nixosModules.ly
         self.nixosModules.flatpak
     ];
 
@@ -40,8 +39,6 @@
             iptables -t nat -A OUTPUT -o lo -p tcp --dport 80 -j REDIRECT --to-port 8080
         '';
     };
-
-    services.displayManager.defaultSession = null;
 
     # This value determines the NixOS release from which the default
     # settings for stateful data, like file locations and database versions
