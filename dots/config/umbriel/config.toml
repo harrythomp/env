@@ -143,7 +143,7 @@ height = 8
 [appearance.blur]
 enabled = true
 optimized = false
-passes = 2
+passes = 4
 radius = 3
 noise = 0.02
 brightness = 0.9

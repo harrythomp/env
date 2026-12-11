@@ -2,7 +2,7 @@ quit-after-last-window-closed = false
 
 window-decoration = none
 
-# background-opacity = 0.9
+background-opacity = 0.91
 
 window-padding-x = 10
 window-padding-y = 8
