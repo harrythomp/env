@@ -28,6 +28,7 @@
         self.nixosModules.icons
 
         self.nixosModules.homeServer
+        self.nixosModules.homeCA
     ];
 
 }

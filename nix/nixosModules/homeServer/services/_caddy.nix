@@ -69,23 +69,23 @@ in
                 dnsDomain = getDomain services.technitium.enable "dns.home";
 
                 caddyConfig = pkgs.writeTextDir "Caddyfile" ''
-                    {
-                        auto_https off
-                    }
-
-                    http://immich.home {
+                    immich.home {
+                        tls internal
                         reverse_proxy http://${immichDomain}:2283
                     }
 
-                    http://radicale.home {
+                    radicale.home {
+                        tls internal
                         reverse_proxy http://${radicaleDomain}:5232
                     }
 
-                    http://navidrome.home {
+                    navidrome.home {
+                        tls internal
                         reverse_proxy http://${navidromeDomain}:4533
                     }
 
-                    http://dns.home {
+                    dns.home {
+                        tls internal
                         reverse_proxy http://${dnsDomain}:5380
                     }
                 '';
@@ -100,6 +100,7 @@ in
                 ];
                 ports = [
                     "8080:80/tcp"
+                    "4443:443/tcp"
                 ];
                 log-driver = "journald";
                 extraOptions = [
@@ -131,6 +132,10 @@ in
                  -i ${config.networking.nat.externalInterface} \
                  -p tcp --dport 80 \
                  -j REDIRECT --to-ports 8080
+               iptables -w -t nat -A nixos-nat-pre \
+                 -i ${config.networking.nat.externalInterface} \
+                 -p tcp --dport 443 \
+                 -j REDIRECT --to-ports 4443
             '';
         };
 
