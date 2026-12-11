@@ -1,25 +1,25 @@
 #!/usr/bin/env bash
 
-SOURCE=${SOURCE:-"$HOME/env"}
+SOURCE=${SOURCE:-"$HOME/env/dots"}
 TARGET=${TARGET:-"$HOME"}
 
 XDG_CONFIG_HOME=${XDG_CONFIG_HOME:-"$TARGET/.config"}
 
-CONFIG_SOURCE=${CONFIG_SOURCE:-"$SOURCE/environment/config"}
+CONFIG_SOURCE=${CONFIG_SOURCE:-"$SOURCE/config"}
 CONFIG_TARGET=${CONFIG_TARGET:-"$XDG_CONFIG_HOME"}
 
-SCRIPTS_SOURCE=${SCRIPTS_SOURCE:-"$SOURCE/environment/scripts"}
+SCRIPTS_SOURCE=${SCRIPTS_SOURCE:-"$SOURCE/scripts"}
 SCRIPTS_TARGET=${SCRIPTS_TARGET:-"$TARGET/.local/scripts"}
 
-HOSTS_SOURCE=${HOSTS_SOURCE:-"$SOURCE/environment/hosts"}
+HOSTS_SOURCE=${HOSTS_SOURCE:-"$SOURCE/hosts"}
 
 if [ -z "$HOST" ] && command -v hostname &> /dev/null; then
     HOST=$(hostname)
 fi
 
-OVERLAYS_SOURCE=${OVERLAYS_SOURCE:-"$SOURCE/environment/overlays"}
+OVERLAYS_SOURCE=${OVERLAYS_SOURCE:-"$SOURCE/overlays"}
 
-WALLPAPERS_SOURCE=${WALLPAPERS_SOURCE:-"$SOURCE/wallpaper"}
+WALLPAPERS_SOURCE=${WALLPAPERS_SOURCE:-"$SOURCE/wallpapers"}
 
 if [ -z "$OVERLAY" ]; then
     if [ -f "$OVERLAYS_SOURCE/$HOST" ]; then

@@ -112,7 +112,7 @@ enable_builtin_templates = false
 enable_community_templates = false
 
 [wallpaper]
-directory = "~/env/wallpaper"
+directory = "~/env/dots/wallpapers"
 
 [widget.clock]
 format = "%H:%M %e %B"
