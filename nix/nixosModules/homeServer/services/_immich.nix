@@ -151,13 +151,19 @@ in
                 podman.user = cfg.user;
             };
 
+            # container needs host ca certs and dns to find and authenticate pocketid.home
             immich_server = {
                 image = "${immichServerImage.imageName}:${immichServerImage.imageTag}";
                 imageFile = immichServerImage;
                 environmentFiles = [
                     cfg.envLocation
                 ];
+                environment = {
+                    NODE_EXTRA_CA_CERTS = "/etc/ssl/certs/ca-certificates.crt";
+                    SSL_CERT_FILE = "/etc/ssl/certs/ca-certificates.crt";
+                };
                 volumes = [
+                    "/etc/ssl/certs/ca-bundle.crt:/etc/ssl/certs/ca-certificates.crt:ro"
                     "/etc/localtime:/etc/localtime:ro"
                     "${cfg.libraryLocation}:/data:rw"
                 ];
@@ -172,6 +178,7 @@ in
                 extraOptions = [
                     "--network-alias=immich-server"
                     "--network=immich"
+                    "--add-host=pocketid.home:host-gateway"
                 ];
                 podman.user = cfg.user;
             };

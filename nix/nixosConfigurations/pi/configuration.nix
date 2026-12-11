@@ -16,6 +16,7 @@
         self.nixosModules.scripts
         self.nixosModules.serverTools
         self.nixosModules.homeServer
+        self.nixosModules.homeCA
     ];
 
     boot = {
@@ -48,6 +49,7 @@
             radicale.enable = true;
             technitium.enable = true;
             caddy.enable = true;
+            pocketid.enable = true;
         };
         backup = true;
     };

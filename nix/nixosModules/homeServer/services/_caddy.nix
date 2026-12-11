@@ -60,33 +60,30 @@ in
         virtualisation.oci-containers.containers = {
             caddy = 
             let
-                services = config.env.homeServer.services;
-                getDomain = enable: fallback: if enable then "host.containers.internal" else fallback;
-
-                immichDomain = getDomain services.immich.enable "immich.home";
-                radicaleDomain = getDomain services.radicale.enable "radicale.home";
-                navidromeDomain = getDomain services.navidrome.enable "navidrome.home";
-                dnsDomain = getDomain services.technitium.enable "dns.home";
-
                 caddyConfig = pkgs.writeTextDir "Caddyfile" ''
                     immich.home {
                         tls internal
-                        reverse_proxy http://${immichDomain}:2283
+                        reverse_proxy http://host.containers.internal:2283
                     }
 
                     radicale.home {
                         tls internal
-                        reverse_proxy http://${radicaleDomain}:5232
+                        reverse_proxy http://host.containers.internal:5232
                     }
 
                     navidrome.home {
                         tls internal
-                        reverse_proxy http://${navidromeDomain}:4533
+                        reverse_proxy http://host.containers.internal:4533
+                    }
+
+                    pocketid.home {
+                        tls internal
+                        reverse_proxy http://host.containers.internal:1411
                     }
 
                     dns.home {
                         tls internal
-                        reverse_proxy http://${dnsDomain}:5380
+                        reverse_proxy http://host.containers.internal:5380
                     }
                 '';
             in
@@ -136,6 +133,8 @@ in
                  -i ${config.networking.nat.externalInterface} \
                  -p tcp --dport 443 \
                  -j REDIRECT --to-ports 4443
+              iptables -t nat -A OUTPUT -o lo -p tcp --dport 80 -j REDIRECT --to-port 8080
+              iptables -t nat -A OUTPUT -o lo -p tcp --dport 443 -j REDIRECT --to-port 4443
             '';
         };
 
