@@ -2,7 +2,7 @@
 
 stdenv.mkDerivation {
     name = "scripts";
-    src = ../../../.;
+    dontUnpack = true;
     nativeBuildInputs = [ dots ];
     installPhase = ''
         mkdir -p "$out"
