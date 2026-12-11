@@ -73,13 +73,19 @@ in
         };
 
         virtualisation.oci-containers.containers = {
+            # container needs host ca certs and dns to find and authenticate pocketid.home
             technitium = {
                 image = "${technitiumImage.imageName}:${technitiumImage.imageTag}";
                 imageFile = technitiumImage;
                 environmentFiles = [
                     cfg.envLocation
                 ];
+                environment = {
+                    NODE_EXTRA_CA_CERTS = "/etc/ssl/certs/ca-certificates.crt";
+                    SSL_CERT_FILE = "/etc/ssl/certs/ca-certificates.crt";
+                };
                 volumes = [
+                    "/etc/ssl/certs/ca-bundle.crt:/etc/ssl/certs/ca-certificates.crt:ro"
                     "${cfg.configLocation}:/etc/dns:rw"
                     "${cfg.logLocation}:/var/log/technitium/dns:rw"
                 ];
@@ -100,6 +106,7 @@ in
                 extraOptions = [
                     "--health-cmd=curl -f http://127.0.0.1:5380/api/dnsClient/healthCheck | grep '\"status\":\"ok\"'"
                     "--network=technitium"
+                    "--add-host=pocketid.home:host-gateway"
                 ];
                 podman.user = cfg.user;
             };
