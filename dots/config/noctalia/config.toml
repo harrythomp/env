@@ -4,7 +4,7 @@ enabled = true
 tint_intensity = 0.4
 
 [bar.default]
-background_opacity = 0.8
+#background_opacity = 0.6
 start = [
     "control-center",
     "workspaces",
@@ -83,14 +83,14 @@ font_family = "Noto Sans"
 password_style = "random"
 button_borders = true
 card_borders = true
-input_borders = true
+input_borders = false
 
 [shell.panel]
 borders = false
-control_center_placement = "floating"
-session_placement = "floating"
-wallpaper_placement = "floating"
-transparency_mode = "glass"
+#control_center_placement = "floating"
+#session_placement = "floating"
+#wallpaper_placement = "floating"
+transparency_mode = "solid"
 open_near_click_wallpaper = true
 open_near_click_control_center = true
 open_near_click_session = true
