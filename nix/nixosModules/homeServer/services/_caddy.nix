@@ -95,7 +95,8 @@ in
 
                         handle {
                             @protected not path /share/* /rest/*
-                            forward_auth http://host.containers.internal:4180 {
+
+                            forward_auth @protected http://host.containers.internal:4180 {
                                 uri /oauth2/auth
 
                                 header_up X-Real-IP {remote_host}
