@@ -71,11 +71,6 @@ in
                         reverse_proxy http://host.containers.internal:5232
                     }
 
-                    navidrome.home {
-                        tls internal
-                        reverse_proxy http://host.containers.internal:4533
-                    }
-
                     pocketid.home {
                         tls internal
                         reverse_proxy http://host.containers.internal:1411
@@ -84,6 +79,39 @@ in
                     dns.home {
                         tls internal
                         reverse_proxy http://host.containers.internal:5380
+                    }
+
+                    navidrome.home {
+                        tls internal
+
+                        request_header -Remote-User
+
+                        handle /oauth2/* {
+                            reverse_proxy http://host.containers.internal:4180 {
+                                header_up X-Real-IP {remote_host}
+                                header_up X-Forwarded-Uri {uri}
+                            }
+                        }
+
+                        handle {
+                            @protected not path /share/* /rest/*
+                            forward_auth http://host.containers.internal:4180 {
+                                uri /oauth2/auth
+
+                                header_up X-Real-IP {remote_host}
+
+                                copy_headers {
+                                    X-Auth-Request-Preferred-Username>Remote-User
+                                }
+
+                                @error status 401
+                                handle_response @error {
+                                    redir * /oauth2/sign_in?rd={scheme}://{host}{uri}
+                                }
+                            }
+
+                            reverse_proxy http://host.containers.internal:4533
+                        }
                     }
                 '';
             in
