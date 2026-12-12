@@ -5,14 +5,14 @@ let
     cfg = config.env.homeServer.services.navidrome;
 
     navidromeImage = pkgs.dockerTools.pullImage {
-        imageName = "deluan/navidrome";
-        imageDigest = "sha256:38dc2727bfcfd5ede290f8ada114fc90368146f265ae4701ddddbcbe2a44ee52";
+        imageName = "navidrome/navidrome";
+        imageDigest = "sha256:9e53a54af883627d7c4ca54a7a11c804e4b89844544eb715656fa93badce0ce4";
         hash =
-            if pkgs.go.GOARCH == "amd64" then "sha256-cvjgnX4hHIm0syuUTMr5iI0IpDg2tNCnpfbLAFTJjRc="
-            else if pkgs.go.GOARCH == "arm64" then "sha256-dcsfcaPQQ3Bf4LKKx6UVzjIRFvKDn0Mb+yzABNOG3Aw="
+            if pkgs.go.GOARCH == "amd64" then "sha256-WWtWWIi/JxHHg/ry13Hgn2ZGu95hG9hmD0xsYLXHN5Y="
+            else if pkgs.go.GOARCH == "arm64" then "sha256-01P8LvVB/6hOLc798CSOMqDAHaIWWjzmlBgpw/2OkI0="
             else "";
-        finalImageName = "deluan/navidrome";
-        finalImageTag = "0.64.2";
+        finalImageName = "navidrome/navidrome";
+        finalImageTag = "0.65.0";
     };
 in
 {
