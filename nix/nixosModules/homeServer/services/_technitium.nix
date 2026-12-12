@@ -25,11 +25,6 @@ in
             default = "${config.env.homeServer.servicesLocation}/technitium";
         };
 
-        envLocation = lib.mkOption {
-            type = lib.types.str;
-            default = "${cfg.serviceLocation}/env";
-        };
-
         configLocation = lib.mkOption {
             type = lib.types.str;
             default = "${cfg.serviceLocation}/config";
@@ -42,7 +37,7 @@ in
 
         backupLocations = lib.mkOption {
             type = lib.types.listOf lib.types.str;
-            default = [ cfg.envLocation cfg.configLocation ];
+            default = [ cfg.configLocation ];
         };
 
         backup = lib.mkOption {
@@ -77,11 +72,10 @@ in
             technitium = {
                 image = "${technitiumImage.imageName}:${technitiumImage.imageTag}";
                 imageFile = technitiumImage;
-                environmentFiles = [
-                    cfg.envLocation
-                ];
                 environment = {
                     SSL_CERT_FILE = "/etc/ssl/certs/ca-certificates.crt";
+                    DNS_SERVER_DOMAIN = "dns.home";
+                    DNS_SERVER_LOG_FOLDER_PATH = "/var/log/technitium/dns";
                 };
                 volumes = [
                     "/etc/ssl/certs/ca-bundle.crt:/etc/ssl/certs/ca-certificates.crt:ro"
