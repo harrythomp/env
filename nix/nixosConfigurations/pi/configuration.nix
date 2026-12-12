@@ -53,6 +53,7 @@
             oauth2proxy.enable = true;
         };
         backup = true;
+        externalInterface = config.services.tailscale.interfaceName;
     };
 
     users.users.syncthing = {
@@ -61,7 +62,14 @@
         createHome = lib.mkForce false; # /var/lib/syncthing must be owned by root for sftp chroot. openssh.nix module will create the directory
     };
 
-    networking.nat.externalInterface = config.services.tailscale.interfaceName;
+    # Firewall
+
+    services.tailscale.extraSetFlags = [ "--netfilter-mode=nodivert" ]; # Disable tailscale firewall bypass
+
+    networking.firewall.interfaces.${config.env.homeServer.externalInterface} = {
+        allowedTCPPorts = [ 22 5353 8080 4443 ];
+        allowedUDPPorts = [ 5353 ];
+    };
 
     # This value determines the NixOS release from which the default
     # settings for stateful data, like file locations and database versions

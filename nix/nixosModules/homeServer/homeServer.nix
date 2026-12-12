@@ -29,6 +29,11 @@ in
             default = "/run/secrets/restic-env";
         };
 
+        externalInterface = lib.mkOption {
+            type = lib.types.str;
+            default = null;
+        };
+
     };
 
     config = lib.mkIf cfg.backup {

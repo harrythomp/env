@@ -151,15 +151,15 @@ in
             };
         };
 
-        networking.nat = {
+        networking.nat = lib.mkIf (config.env.homeServer.externalInterface != null) {
             enable = true;
-            extraCommands = lib.mkIf (config.networking.nat.externalInterface != null) ''
+            extraCommands = ''
                iptables -w -t nat -A nixos-nat-pre \
-                 -i ${config.networking.nat.externalInterface} \
+                 -i ${config.env.homeServer.externalInterface} \
                  -p tcp --dport 80 \
                  -j REDIRECT --to-ports 8080
                iptables -w -t nat -A nixos-nat-pre \
-                 -i ${config.networking.nat.externalInterface} \
+                 -i ${config.env.homeServer.externalInterface} \
                  -p tcp --dport 443 \
                  -j REDIRECT --to-ports 4443
               iptables -t nat -A OUTPUT -o lo -p tcp --dport 80 -j REDIRECT --to-port 8080

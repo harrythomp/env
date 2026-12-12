@@ -121,15 +121,15 @@ in
             };
         };
 
-        networking.nat = {
+        networking.nat = lib.mkIf (config.env.homeServer.externalInterface != null) {
             enable = true;
-            extraCommands = lib.mkIf (config.networking.nat.externalInterface != null) ''
+            extraCommands = ''
                iptables -w -t nat -A nixos-nat-pre \
-                 -i ${config.networking.nat.externalInterface} \
+                 -i ${config.env.homeServer.externalInterface} \
                  -p udp --dport 53 \
                  -j REDIRECT --to-ports 5353
                iptables -w -t nat -A nixos-nat-pre \
-                 -i ${config.networking.nat.externalInterface} \
+                 -i ${config.env.homeServer.externalInterface} \
                  -p tcp --dport 53 \
                  -j REDIRECT --to-ports 5353
             '';
