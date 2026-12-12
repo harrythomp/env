@@ -35,9 +35,14 @@ in
             default = "${cfg.serviceLocation}/data";
         };
 
+        envLocation = lib.mkOption {
+            type = lib.types.str;
+            default = "${cfg.serviceLocation}/env";
+        };
+
         backupLocations = lib.mkOption {
             type = lib.types.listOf lib.types.str;
-            default = [ cfg.musicLocation cfg.dataLocation ];
+            default = [ cfg.musicLocation cfg.dataLocation cfg.envLocation ];
         };
 
         backup = lib.mkOption {
@@ -71,6 +76,9 @@ in
             navidrome = {
                 image = "${navidromeImage.imageName}:${navidromeImage.imageTag}";
                 imageFile = navidromeImage;
+                environmentFiles = [
+                    cfg.envLocation
+                ];
                 volumes = [
                     "${cfg.dataLocation}:/data:rw"
                     "${cfg.musicLocation}:/music:ro"

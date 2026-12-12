@@ -50,6 +50,7 @@
             technitium.enable = true;
             caddy.enable = true;
             pocketid.enable = true;
+            oauth2proxy.enable = true;
         };
         backup = true;
     };
