@@ -35,14 +35,9 @@ in
             default = "${cfg.serviceLocation}/data";
         };
 
-        envLocation = lib.mkOption {
-            type = lib.types.str;
-            default = "${cfg.serviceLocation}/env";
-        };
-
         backupLocations = lib.mkOption {
             type = lib.types.listOf lib.types.str;
-            default = [ cfg.musicLocation cfg.dataLocation cfg.envLocation ];
+            default = [ cfg.musicLocation cfg.dataLocation ];
         };
 
         backup = lib.mkOption {
@@ -76,9 +71,11 @@ in
             navidrome = {
                 image = "${navidromeImage.imageName}:${navidromeImage.imageTag}";
                 imageFile = navidromeImage;
-                environmentFiles = [
-                    cfg.envLocation
-                ];
+                environment = {
+                    ND_EXTAUTH_TRUSTEDSOURCES = "10.89.0.1/24";
+                    ND_EXTAUTH_USERHEADER = "Remote-User";
+                    ND_EXTAUTH_LOGOUTURL = "https://navidrome.home/oauth2/sign_out";
+                };
                 volumes = [
                     "${cfg.dataLocation}:/data:rw"
                     "${cfg.musicLocation}:/music:ro"
