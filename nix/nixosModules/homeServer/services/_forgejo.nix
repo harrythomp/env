@@ -10,6 +10,7 @@ let
         text = ''
             exec podman exec -i \
                 --env SSH_ORIGINAL_COMMAND="''${SSH_ORIGINAL_COMMAND:-}" \
+                --env GIT_PROTOCOL="''${GIT_PROTOCOL:-}" \
                 forgejo /app/gitea/gitea "$@"
         '';
     };
@@ -69,6 +70,7 @@ in
                 home = cfg.serviceLocation;
                 createHome = true;
                 autoSubUidGidRange = true;
+                shell = pkgs.bashInteractive;
             };
         };
 
@@ -116,7 +118,8 @@ in
 
         services.openssh.extraConfig = ''
             Match user ${cfg.user}
-                AuthorizedKeysFile ${cfg.dataLocation}/.ssh/authorized_keys
+                AcceptEnv GIT_PROTOCOL
+                AuthorizedKeysFile ${cfg.dataLocation}/git/.ssh/authorized_keys
         '';
 
     };
