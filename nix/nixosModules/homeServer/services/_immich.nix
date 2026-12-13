@@ -70,12 +70,12 @@ in
 
         envLocation = lib.mkOption {
             type = lib.types.str;
-            default = "${cfg.serviceLocation}/env";
+            default = "/run/secrets/immich-env";
         };
 
         backupLocations = lib.mkOption {
             type = lib.types.listOf lib.types.str;
-            default = [ cfg.postgresLocation cfg.libraryLocation cfg.envLocation ];
+            default = [ cfg.postgresLocation cfg.libraryLocation ];
         };
 
         backup = lib.mkOption {

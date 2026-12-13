@@ -23,6 +23,10 @@ inputs: { config, ... }:
         "restic-env" = {
             sopsFile = ../../../secrets/homeserver.yml;
         };
+        "immich-env" = {
+            owner = config.env.homeServer.services.immich.user;
+            sopsFile = ../../../secrets/homeserver.yml;
+        };
     };
 
 }
