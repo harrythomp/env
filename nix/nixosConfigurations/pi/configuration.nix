@@ -51,6 +51,7 @@
             caddy.enable = true;
             pocketid.enable = true;
             oauth2proxy.enable = true;
+            forgejo.enable = true;
         };
         backup = true;
         externalInterface = config.services.tailscale.interfaceName;

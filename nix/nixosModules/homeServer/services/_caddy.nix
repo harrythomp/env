@@ -81,6 +81,11 @@ in
                         reverse_proxy http://host.containers.internal:5380
                     }
 
+                    forgejo.home {
+                        tls internal
+                        reverse_proxy http://host.containers.internal:3000
+                    }
+
                     navidrome.home {
                         tls internal
 
