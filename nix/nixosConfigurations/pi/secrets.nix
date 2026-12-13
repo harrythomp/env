@@ -27,6 +27,10 @@ inputs: { config, ... }:
             owner = config.env.homeServer.services.immich.user;
             sopsFile = ../../../secrets/homeserver.yml;
         };
+        "pocketid-env" = {
+            owner = config.env.homeServer.services.pocketid.user;
+            sopsFile = ../../../secrets/homeserver.yml;
+        };
     };
 
 }

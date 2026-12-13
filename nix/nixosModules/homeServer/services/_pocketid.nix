@@ -32,12 +32,12 @@ in
 
         envLocation = lib.mkOption {
             type = lib.types.str;
-            default = "${cfg.serviceLocation}/env";
+            default = "/run/secrets/pocketid-env";
         };
 
         backupLocations = lib.mkOption {
             type = lib.types.listOf lib.types.str;
-            default = [ cfg.dataLocation cfg.envLocation ];
+            default = [ cfg.dataLocation ];
         };
 
         backup = lib.mkOption {
@@ -74,6 +74,9 @@ in
                 environmentFiles = [
                     cfg.envLocation
                 ];
+                environment = {
+                    APP_URL = "https://pocketid.home";
+                };
                 volumes = [
                     "${cfg.dataLocation}:/app/data"
                     "pocketid_cache:/app/cache"
