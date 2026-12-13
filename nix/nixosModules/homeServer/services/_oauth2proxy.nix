@@ -27,17 +27,17 @@ in
 
         envLocation = lib.mkOption {
             type = lib.types.str;
-            default = "${cfg.serviceLocation}/env";
+            default = "/run/secrets/oauth2proxy-env";
         };
 
         backupLocations = lib.mkOption {
             type = lib.types.listOf lib.types.str;
-            default = [ cfg.envLocation ];
+            default = [];
         };
 
         backup = lib.mkOption {
             type = lib.types.bool;
-            default = config.env.homeServer.backup;
+            default = false;
         };
 
         user = lib.mkOption {
@@ -72,6 +72,18 @@ in
                 ];
                 environment = {
                     SSL_CERT_FILE = "/etc/ssl/certs/ca-certificates.crt";
+
+                    OAUTH2_PROXY_PROVIDER = "oidc";
+                    OAUTH2_PROXY_PROVIDER_DISPLAY_NAME = "Pocket ID";
+                    OAUTH2_PROXY_OIDC_ISSUER_URL = "https://pocketid.home";
+                    OAUTH2_PROXY_SCOPE = "openid email profile";
+                    OAUTH2_PROXY_CODE_CHALLENGE_METHOD = "S256";
+                    OAUTH2_PROXY_WHITELIST_DOMAINS = "navidrome.home";
+
+                    OAUTH2_PROXY_HTTP_ADDRESS = "0.0.0.0:4180";
+                    OAUTH2_PROXY_REVERSE_PROXY = "true";
+                    OAUTH2_PROXY_TRUSTED_PROXY_IPS = "10.89.0.1";
+                    OAUTH2_PROXY_SET_XAUTHREQUEST = "true";
                 };
                 volumes = [
                     "/etc/ssl/certs/ca-bundle.crt:/etc/ssl/certs/ca-certificates.crt:ro"

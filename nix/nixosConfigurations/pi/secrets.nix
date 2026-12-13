@@ -31,6 +31,10 @@ inputs: { config, ... }:
             owner = config.env.homeServer.services.pocketid.user;
             sopsFile = ../../../secrets/homeserver.yml;
         };
+        "oauth2proxy-env" = {
+            owner = config.env.homeServer.services.oauth2proxy.user;
+            sopsFile = ../../../secrets/homeserver.yml;
+        };
     };
 
 }
