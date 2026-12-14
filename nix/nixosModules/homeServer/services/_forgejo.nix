@@ -81,11 +81,7 @@ in
                 imageFile = forgejoImage;
                 environment = {
                     SSL_CERT_FILE = "/etc/ssl/certs/ca-certificates.crt";
-                    FORGEJO__server__START_SSH_SERVER = "false";
                     FORGEJO__server__SSH_AUTHORIZED_KEYS_COMMAND_TEMPLATE = "${forgejoProxy}/bin/forgejo-proxy --config={{.CustomConf}} serv key-{{.Key.ID}}";
-                    FORGEJO__oauth2_client__ENABLE_AUTO_REGISTRATION = "true";
-                    FORGEJO__oauth2_client__USERNAME = "preferred_username";
-                    FORGEJO__oauth2_client__ACCOUNT_LINKING = "auto";
                 };
                 volumes = [
                     "/etc/ssl/certs/ca-bundle.crt:/etc/ssl/certs/ca-certificates.crt:ro"
