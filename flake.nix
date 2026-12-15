@@ -20,6 +20,11 @@
             url = "git+https://forgejo.home/harry/session";
             inputs.nixpkgs.follows = "nixpkgs";
         };
+
+        secrets = {
+            url = "git+https://forgejo.home/harry/secrets";
+            flake = false;
+        };
     };
 
     outputs = inputs:

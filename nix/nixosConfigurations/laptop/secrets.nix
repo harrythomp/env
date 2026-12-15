@@ -11,7 +11,7 @@ inputs: { config, ... }:
 
     sops.age.keyFile = "/var/lib/age/key";
 
-    sops.defaultSopsFile = ../../../secrets/${config.networking.hostName}.yml;
+    sops.defaultSopsFile = "${inputs.secrets}/sops/${config.networking.hostName}.yaml";
 
     sops.secrets = {
         "syncthing-key" = {

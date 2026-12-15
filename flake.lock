@@ -91,8 +91,25 @@
         "nixos-hardware": "nixos-hardware",
         "nixpkgs": "nixpkgs",
         "nixpkgs-unstable": "nixpkgs-unstable",
+        "secrets": "secrets",
         "session": "session",
         "sops-nix": "sops-nix"
+      }
+    },
+    "secrets": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1797378227,
+        "narHash": "sha256-i3Qs94r3hIohCFxDrv37ZyOUBzv5xmOFJYAsyonptGE=",
+        "ref": "refs/heads/main",
+        "rev": "6c9142adfe7a829083308017a87233f2efc89b75",
+        "revCount": 1,
+        "type": "git",
+        "url": "https://forgejo.home/harry/secrets"
+      },
+      "original": {
+        "type": "git",
+        "url": "https://forgejo.home/harry/secrets"
       }
     },
     "session": {

@@ -11,7 +11,7 @@ inputs: { config, ... }:
 
     sops.age.keyFile = "/var/lib/age/key";
 
-    sops.defaultSopsFile = ../../../secrets/${config.networking.hostName}.yml;
+    sops.defaultSopsFile = "${inputs.secrets}/sops/${config.networking.hostName}.yaml";
 
     sops.secrets = {
         "syncthing-key" = {
@@ -21,19 +21,19 @@ inputs: { config, ... }:
             owner = config.env.homeServer.services.syncthing.user;
         };
         "restic-env" = {
-            sopsFile = ../../../secrets/homeserver.yml;
+            sopsFile = "${inputs.secrets}/sops/homeserver.yaml";
         };
         "immich-env" = {
             owner = config.env.homeServer.services.immich.user;
-            sopsFile = ../../../secrets/homeserver.yml;
+            sopsFile = "${inputs.secrets}/sops/homeserver.yaml";
         };
         "pocketid-env" = {
             owner = config.env.homeServer.services.pocketid.user;
-            sopsFile = ../../../secrets/homeserver.yml;
+            sopsFile = "${inputs.secrets}/sops/homeserver.yaml";
         };
         "oauth2proxy-env" = {
             owner = config.env.homeServer.services.oauth2proxy.user;
-            sopsFile = ../../../secrets/homeserver.yml;
+            sopsFile = "${inputs.secrets}/sops/homeserver.yaml";
         };
     };
 
