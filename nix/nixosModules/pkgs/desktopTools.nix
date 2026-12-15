@@ -44,6 +44,7 @@ in
         sops
         age
         ssh-to-age
+        bitwarden-cli
     ] ++ (with unstable-pkgs; [
         opencode
     ]) # normal versions of 'wrapped tools'
