@@ -43,7 +43,6 @@ in
         matugen
         sops
         age
-        ssh-to-age
         bitwarden-cli
     ] ++ (with unstable-pkgs; [
         opencode
