@@ -6,7 +6,10 @@ inputs: { config, ... }:
         inputs.sops-nix.nixosModules.default
     ];
 
-    sops.age.sshKeyPaths = [ "/etc/ssh/ssh_host_ed25519_key" ];
+    sops.age.sshKeyPaths = [];
+    sops.gnupg.sshKeyPaths = [];
+
+    sops.age.keyFile = "/var/lib/age/key";
 
     sops.defaultSopsFile = ../../../secrets/${config.networking.hostName}.yml;
 
