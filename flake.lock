@@ -105,15 +105,15 @@
       "locked": {
         "lastModified": 1796384856,
         "narHash": "sha256-wliQJXXiZvFYyNNh0a8GarQv6nz/VrhHqyv8YrGLf4M=",
-        "owner": "harrythomp",
-        "repo": "session",
+        "ref": "refs/heads/main",
         "rev": "ae25221e658edecd21391ea9e56db261f820bfb2",
-        "type": "github"
+        "revCount": 54,
+        "type": "git",
+        "url": "https://forgejo.home/harry/session"
       },
       "original": {
-        "owner": "harrythomp",
-        "repo": "session",
-        "type": "github"
+        "type": "git",
+        "url": "https://forgejo.home/harry/session"
       }
     },
     "sops-nix": {

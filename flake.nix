@@ -11,13 +11,13 @@
             inputs.nixpkgs.follows = "nixpkgs";
         };
 
-        session = {
-            url = "github:harrythomp/session";
+        sops-nix = {
+            url = "github:Mic92/sops-nix";
             inputs.nixpkgs.follows = "nixpkgs";
         };
 
-        sops-nix = {
-            url = "github:Mic92/sops-nix";
+        session = {
+            url = "git+https://forgejo.home/harry/session";
             inputs.nixpkgs.follows = "nixpkgs";
         };
     };
