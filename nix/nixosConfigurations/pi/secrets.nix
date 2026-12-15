@@ -17,9 +17,6 @@ inputs: { config, ... }:
         "syncthing-cert" = {
             owner = config.env.homeServer.services.syncthing.user;
         };
-        "tailscale-auth-key" = {
-            sopsFile = ../../../secrets/tailscale.yml;
-        };
         "restic-env" = {
             sopsFile = ../../../secrets/homeserver.yml;
         };
