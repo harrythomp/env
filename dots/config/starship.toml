@@ -26,6 +26,7 @@ ${custom.tmux-pin-pane}\
 symbol = " "
 shell = "sh"
 when = 'tmux-pin-pane test'
+disabled = true
 
 [custom.username]
 command = "whoami"
