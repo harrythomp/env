@@ -99,11 +99,11 @@
     "secrets": {
       "flake": false,
       "locked": {
-        "lastModified": 1797378227,
-        "narHash": "sha256-i3Qs94r3hIohCFxDrv37ZyOUBzv5xmOFJYAsyonptGE=",
+        "lastModified": 1797855049,
+        "narHash": "sha256-HB/rwDMAChMl3ZB1wM66KOkZIukIm8bJBpeFGhlqcOo=",
         "ref": "refs/heads/main",
-        "rev": "6c9142adfe7a829083308017a87233f2efc89b75",
-        "revCount": 1,
+        "rev": "35fcc9ea7943b227bc2f43205405e9f2fefebe6e",
+        "revCount": 6,
         "type": "git",
         "url": "https://forgejo.home/harry/secrets"
       },

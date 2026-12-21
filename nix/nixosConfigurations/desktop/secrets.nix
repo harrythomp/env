@@ -20,6 +20,9 @@ inputs: { config, ... }:
         "syncthing-cert" = {
             owner = config.env.homeServer.services.syncthing.user;
         };
+        "nix-key" = {
+            sopsFile = "${inputs.secrets}/sops/nix.yaml";
+        };
     };
 
 }

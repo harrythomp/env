@@ -6,6 +6,8 @@
 
     # nixpkgs.buildPlatform = "x86_64-linux"; # force system to be cross compiled from x86_64
 
+    nix.settings.extra-trusted-public-keys = [ "desktop-1:M/8IrRXSg1f+qo6QkwFUfTfokNHNQ1d+Tx3oylDXvU0=" ];
+
     imports = [
         inputs.nixos-hardware.nixosModules.raspberry-pi-4
 

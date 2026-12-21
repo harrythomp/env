@@ -2,9 +2,11 @@
 
 {
 
-    boot.binfmt.emulatedSystems = [ "aarch64-linux" ]; # qemu emulation as a fallback for cross compiling
-
     networking.hostName = "desktop";
+
+    nix.settings.secret-key-files = [ "/run/secrets/nix-key" ];
+
+    boot.binfmt.emulatedSystems = [ "aarch64-linux" ]; # qemu emulation as a fallback for cross compiling
 
     imports = [
         self.nixosModules.harryUser

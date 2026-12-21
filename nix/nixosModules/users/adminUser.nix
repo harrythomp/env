@@ -15,10 +15,6 @@ inputs: { pkgs, ... }:
         ];
     };
 
-    nix.settings.trusted-users = [
-        "admin"
-    ];
-
     programs.fish.enable = true;
 
 }
