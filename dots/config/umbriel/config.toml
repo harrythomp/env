@@ -159,6 +159,8 @@ zoom = 0.6
 background_blur = true
 workspace_wallpaper = true
 shortcuts = false
+close_buttons = false
+right_button_pan = true
 
 [layout]
 mode = "scrolling" # "scrolling", "dwindle", "master", or "stacking".
