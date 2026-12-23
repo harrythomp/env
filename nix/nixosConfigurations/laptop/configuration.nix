@@ -28,6 +28,10 @@
     };
 
     networking.firewall = {
+        interfaces.${config.services.tailscale.interfaceName} = {
+            allowedTCPPorts = [ 22 22000 ];
+            allowedUDPPorts = [ 22000 ];
+        };
         extraCommands = ''
             iptables -t nat -A OUTPUT -o lo -p tcp --dport 80 -j REDIRECT --to-port 8080
         '';

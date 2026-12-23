@@ -65,10 +65,6 @@
         createHome = lib.mkForce false; # /var/lib/syncthing must be owned by root for sftp chroot. openssh.nix module will create the directory
     };
 
-    # Firewall
-
-    services.tailscale.extraSetFlags = [ "--netfilter-mode=nodivert" ]; # Disable tailscale firewall bypass
-
     networking.firewall.interfaces.${config.env.homeServer.externalInterface} = {
         allowedTCPPorts = [ 22 5353 8080 4443 22000 ];
         allowedUDPPorts = [ 5353 22000 ];
