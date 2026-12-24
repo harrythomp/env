@@ -139,7 +139,7 @@ show_active_indicator = false
 drawer = true
 drawer_item_size = 14.0
 scale = 1
-detached_panel = false
+detached_panel = true
 
 [widget.workspaces]
 active_pill_size = 2.0

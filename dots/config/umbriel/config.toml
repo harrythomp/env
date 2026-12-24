@@ -129,7 +129,7 @@ natural_scroll = true
 
 [appearance]
 prefer_no_csd = true
-border_width = 0
+border_width = 3
 outer_border_width = 0
 corner_radius = 10
 drag_opacity = 0.75

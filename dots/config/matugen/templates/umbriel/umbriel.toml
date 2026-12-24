@@ -5,8 +5,8 @@ insert_hint = "{{colors.primary.default.hex}}80"
 shadow = "{{colors.shadow.default.hex}}70"
 
 [colors.border]
-focused = "{{colors.primary.default.hex}}"
-unfocused = "{{colors.surface.default.hex}}"
+focused = "{{colors.surface_container_highest.default.hex}}"
+unfocused = "{{colors.surface_container_highest.default.hex}}"
 
 [colors.tab_bar]
 background = "{{colors.primary_container.default.hex}}"
