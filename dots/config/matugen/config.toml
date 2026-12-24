@@ -1,10 +1,6 @@
 [config]
 import_json_files = [ "./values.json" ]
 
-[config.wallpaper]
-set = true
-command = "pgrep noctalia && noctalia msg wallpaper-set {{ image }} 2> /dev/null"
-
 [templates.ghostty]
 input_path = "~/.config/matugen/templates/ghostty/matugen"
 output_path = "~/.config/ghostty/matugen"

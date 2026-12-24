@@ -180,6 +180,9 @@ set-theme () {
         elif [ -f "$wallpaper" ]; then
             matugen image "$wallpaper" -t "scheme-tonal-spot" -m "$mode" --source-color-index 0 -c "$CONFIG_TARGET/matugen/config.toml"
         fi
+        if [ -n "$wallpaper" ] && [ -f "$wallpaper" ] && command -v noctalia &> /dev/null && pgrep noctalia; then
+            noctalia msg wallpaper-set "$wallpaper" 2> /dev/null
+        fi
     fi
 }
 
