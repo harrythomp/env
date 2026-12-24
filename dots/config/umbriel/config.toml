@@ -2,7 +2,7 @@
 files = []
 
 [include.optional]
-files = ["matugen.toml"]
+files = ["matugen.toml", "theme.toml"]
 
 [general]
 autostart = [
