@@ -37,7 +37,7 @@ concave_edge_corners = false
 margin_edge = 6
 radius = 10
 border = "surface_container_highest"
-border_width = 0
+border_width = 1.5
 
 [[bar.default.capsule_group]]
 id = "sysmon"
@@ -86,10 +86,12 @@ card_borders = true
 input_borders = true
 
 [shell.panel]
-borders = false
-#control_center_placement = "floating"
-#session_placement = "floating"
-#wallpaper_placement = "floating"
+borders = true
+border = "surface_container_highest"
+border_width = 1.5
+control_center_placement = "floating"
+session_placement = "floating"
+wallpaper_placement = "floating"
 transparency_mode = "solid"
 open_near_click_wallpaper = true
 open_near_click_control_center = true
@@ -100,7 +102,7 @@ confirm_region = true
 save_to_file = false
 
 [shell.shadow]
-alpha = 0.3
+alpha = 0.2
 
 [theme]
 custom_palette = "matugen"
