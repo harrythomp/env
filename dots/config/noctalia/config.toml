@@ -37,7 +37,7 @@ concave_edge_corners = false
 margin_edge = 6
 radius = 10
 border = "surface_container_highest"
-border_width = 1.5
+border_width = 2
 
 [[bar.default.capsule_group]]
 id = "sysmon"
@@ -48,11 +48,11 @@ opacity = 0
 
 [notification]
 border_color = "surface_container_highest"
-border_width = 1.5
+border_width = 2
 
 [osd]
 border_color = "surface_container_highest"
-border_width = 1.5
+border_width = 2
 
 [[control_center.shortcuts]]
 type = "wifi"
@@ -88,7 +88,7 @@ input_borders = true
 [shell.panel]
 borders = true
 border = "surface_container_highest"
-border_width = 1.5
+border_width = 2
 control_center_placement = "floating"
 session_placement = "floating"
 wallpaper_placement = "floating"
