@@ -161,3 +161,6 @@ show_value = false
 [widget.ram]
 stat = "ram_pct"
 show_value = false
+
+[hooks]
+theme_mode_changed = "dots set-theme -m \"$NOCTALIA_THEME_MODE\""
